@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CB Studio</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Sections">
+    <div class="brand">
+      <img class="brand-mark" src="logo.png" alt="">
+      <span>CB Studio</span>
+    </div>
+    <button class="nav-item is-active" data-view="effects">
+      <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+      Effects
+    </button>
+    <button class="nav-item" data-view="designs">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+      Designs
+    </button>
+    <button class="nav-item" data-view="presets">
+      <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+      Presets
+    </button>
+    <button class="nav-item" data-view="automations">
+      <svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>
+      Automations
+    </button>
+    <button class="nav-item" data-view="mac">
+      <svg viewBox="0 0 24 24"><path d="M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9zm0 0h6m-6 0v6m6-6V6.5A2.5 2.5 0 1 1 17.5 9H15zm0 0v6m0 0h-6m6 0v2.5a2.5 2.5 0 1 0 2.5-2.5H15zm-6 0v2.5A2.5 2.5 0 1 1 6.5 15H9z"/></svg>
+      Mac keys
+    </button>
+
+    <div class="device" id="device">
+      <div class="device-name">CB-GK-16 Firefly</div>
+      <div class="device-state"><span class="pulse"></span><span id="deviceText">Looking for keyboard</span></div>
+      <button class="link" id="reconnect" hidden>Reconnect</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <section class="stage" id="stage" aria-label="Keyboard preview">
+      <div class="stage-text">
+        <h1 id="stageTitle">&nbsp;</h1>
+        <p id="stageSub">&nbsp;</p>
+      </div>
+      <div class="board" id="board"></div>
+      <p class="stage-hint" id="stageHint" hidden></p>
+    </section>
+
+    <section class="console" id="console">
+
+      <div class="view is-active" id="view-effects">
+          <div class="effect-grid" id="effectGrid" role="listbox" aria-label="Effects"></div>
+          <div class="tune">
+            <div class="field" id="colorField">
+              <div class="field-head"><span>Colour</span><span class="field-note" id="colorNote"></span></div>
+              <div class="swatches" id="swatches"></div>
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Brightness</span><span class="field-value" id="briValue"></span></div>
+              <input type="range" id="bri" min="0" max="63" step="1">
+            </div>
+            <div class="field" id="speedField">
+              <div class="field-head"><span>Speed</span><span class="field-value" id="spdValue"></span></div>
+              <input type="range" id="spd" min="1" max="7" step="1">
+            </div>
+            <div class="field" id="dirField">
+              <div class="field-head"><span>Direction</span></div>
+              <div class="segmented" id="dir">
+                <button data-dir="1">Normal</button>
+                <button data-dir="0">Reversed</button>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <div class="view" id="view-designs">
+        <div class="paint-studio">
+          <div class="paint-layout">
+            <div>
+              <div class="paint-head">
+                <h2>Paint</h2>
+                <span class="help">Click or drag keys on the keyboard above. Right-click, Ctrl-click or the eraser clears a key.</span>
+              </div>
+              <div class="paint-bar">
+                <div class="swatches" id="brushes"></div>
+                <div class="paint-tools">
+                  <button class="chip" id="eraser" aria-pressed="false">Eraser</button>
+                  <button class="chip" id="fillAll">Fill every key</button>
+                  <button class="chip" id="heart">Heart</button>
+                  <button class="chip" id="clearPaint">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form class="save-design" id="saveDesign">
+            <h2>Save custom design</h2>
+            <p class="help">Saves whatever you painted above to your Custom designs list.</p>
+            <div class="save-design-row">
+              <input type="text" id="designName" placeholder="Name, e.g. My Gaming" maxlength="40" required>
+              <button class="primary-quiet" type="submit">Add design</button>
+            </div>
+          </form>
+        </div>
+        <div class="design-group" id="customDesignGroup">
+          <h2>Custom designs</h2>
+          <div class="design-grid" id="customDesignGrid"></div>
+        </div>
+        <div id="designGroups"></div>
+      </div>
+
+      <div class="view" id="view-presets">
+        <div class="presets-layout">
+          <div class="preset-list" id="presetList" role="listbox" aria-label="Presets"></div>
+          <form class="save-preset" id="savePreset">
+            <h2>Save as a preset</h2>
+            <p class="help">Saves the effect, colour, brightness and speed shown on the big keyboard.</p>
+            <input type="text" id="presetName" placeholder="Name, e.g. Late-night coding" maxlength="40" required>
+            <button class="primary-quiet" type="submit">Save preset</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="view" id="view-automations">
+        <div class="auto-head">
+          <div>
+            <h2>Switch lighting when an app opens</h2>
+            <p class="help">Checked every 5 seconds. The first matching rule wins, and the lighting
+              stays until another rule matches.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="rulesOn"><span></span></label>
+        </div>
+        <div class="rule-list" id="ruleList"></div>
+        <form class="rule-add" id="ruleAdd">
+          <span>When</span>
+          <input type="text" id="ruleApp" list="appNames" placeholder="App name, e.g. Steam" required>
+          <datalist id="appNames"></datalist>
+          <span>is open, use</span>
+          <select id="rulePreset" required></select>
+          <button class="primary-quiet" type="submit">Add rule</button>
+        </form>
+      </div>
+
+      <div class="view" id="view-mac">
+        <div class="mac-head">
+          <div>
+            <h2 id="macTitle">Mac keys are off</h2>
+            <p class="help">Makes keys act like a MacBook's, for this keyboard only. Nothing is stored on
+              the keyboard, and turning it off restores every key instantly. Fn can't be changed.</p>
+          </div>
+          <div class="mac-actions">
+            <button class="chip" id="macbook">Use MacBook layout</button>
+            <button class="ghost" id="macOff">Turn off</button>
+            <button class="primary-quiet" id="macOn">Turn on Mac keys</button>
+          </div>
+        </div>
+        <div class="map-list" id="mapList"></div>
+        <form class="rule-add" id="mapAdd">
+          <select id="mapSrc"></select>
+          <span>acts as</span>
+          <select id="mapDst"></select>
+          <button class="chip" type="submit">Add key</button>
+        </form>
+        <label class="check"><input type="checkbox" id="macAuto"> Switch on again at login and whenever the keyboard is plugged in</label>
+      </div>
+    </section>
+
+    <footer class="dock" id="dock">
+      <div class="dock-status">
+        <span class="dock-dot" id="dockDot"></span>
+        <div>
+          <div class="dock-title" id="dockTitle">&nbsp;</div>
+          <div class="dock-sub" id="dockSub">&nbsp;</div>
+        </div>
+      </div>
+      <div class="saves" id="saves" title="Each change is saved into the keyboard's memory, which wears with use. The app allows 60 saves an hour.">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="saves-track"/><circle cx="18" cy="18" r="15" class="saves-fill" id="savesFill"/></svg>
+        <span id="savesText"></span>
+      </div>
+      <button class="ghost" id="revert" hidden>Revert</button>
+      <button class="primary" id="send">Apply to keyboard</button>
+    </footer>
+  </main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

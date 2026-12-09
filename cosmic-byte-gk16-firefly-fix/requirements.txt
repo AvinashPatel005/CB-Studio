@@ -1,0 +1,3 @@
+hidapi
+frida      # only needed for "Firefly (Fixed)" and the research tools
+pillow     # only needed for tools/render_gallery.py

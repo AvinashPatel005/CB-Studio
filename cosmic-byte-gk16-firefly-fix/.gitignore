@@ -1,0 +1,16 @@
+# Vendor software / third-party captures / local research output - not redistributed
+downloads/
+captures/
+backup/
+
+# Local per-user state
+app/last_custom_colour.json
+app/presets.json
+app/rules.json
+
+__pycache__/
+*.pyc
+
+build/
+dist/
+*.spec

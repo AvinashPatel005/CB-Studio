@@ -1,0 +1,22 @@
+# Vendor software / third-party captures / local research output - not redistributed
+downloads/
+captures/
+backup/
+
+# Local per-user state
+app/last_custom_colour.json
+app/presets.json
+app/rules.json
+
+__pycache__/
+*.pyc
+
+build/
+dist/
+*.spec
+
+.venv/
+app/remap.json
+app/gk16-remap-agent
+app/last_picture.json
+app/custom_designs.json
